@@ -60,6 +60,11 @@ the other rules here apply regardless.
   `rust-version` in `Cargo.toml`, `swift-tools-version` in `Package.swift`,
   `SWIFT_VERSION` in an Xcode project. If the project pins none, ask which
   version to target.
+* Write code that is fast, reliable, and stable. Where speed conflicts with
+  reliability or stability, ask which to keep. Then avoid heap allocations
+  where possible and use as little memory as possible, but never at the cost
+  of speed, reliability, or stability. Where the faster or allocation-free
+  version is harder to read, keep it and explain it in a comment.
 * Name identifiers in full words: `buffer`, not `buf`; `index`, not `i`;
   `Element`, not `T`. Keep an abbreviation only where it is better known than
   its expansion, such as `pid`, `ppid`, `id`, or `url`.

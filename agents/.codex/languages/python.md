@@ -26,8 +26,10 @@ Quote every glob that starts with `*`. Keep the frontmatter free of comments.
 * Apply the `final` rule in the Code section of the global instructions with
   `typing.Final` on variables and attributes and `@typing.final` on classes
   and methods. Parameters cannot be `Final`.
-* Write the named struct that the Code section of the global instructions
-  asks for as a `@dataclasses.dataclass` or a `typing.NamedTuple`.
+* Group related values in a `@dataclasses.dataclass` or a
+  `typing.NamedTuple`, not a plain tuple, in every return type, parameter,
+  attribute, and container element you define. Unpack a tuple that a library
+  returns as soon as you receive it: `for key, value in mapping.items()`.
 * Write an absent value as `None`, and test for it with `is None` and
   `is not None`, never `==` or `!=`.
 * Prefix with `_` every module-level name, attribute, and method that is not

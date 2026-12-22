@@ -23,3 +23,7 @@ Quote every glob that starts with `*`. Keep the frontmatter free of comments.
   `pub(super)`, `pub(crate)`, then `pub`. Write a private item without a
   modifier, because Clippy's default `needless_pub_self` lint warns on
   `pub(self)`.
+* Group related values in a struct with named fields, not a tuple, in every
+  return type, parameter, field, and collection element you define. Unpack a
+  tuple that a library returns as soon as you receive it:
+  `for (key, value) in &map`.

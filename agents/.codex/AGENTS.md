@@ -92,10 +92,6 @@ the other rules here apply regardless.
   language allows it, every variable, field, and parameter that is not
   reassigned, every class not designed as a base class, and every method or
   override not meant to be overridden again.
-* Group related values in a named struct, not a pair or tuple, in every
-  return type, parameter, field, and container element you define. Unpack a
-  pair or tuple that a library returns as soon as you receive it:
-  `auto const& [key, value]`, `for (key, value) in dictionary`.
 * Use blank lines to make code easier to read. Inside a function, put one
   after each group of statements that does one step and after each group of
   declarations, one before and after each multi-line `if`, loop, or `switch`,

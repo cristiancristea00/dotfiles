@@ -52,6 +52,10 @@ rule if `trigger` is missing or invalid. Quote every glob that starts with
   `public private(set) var count`. Put the level on each member of an
   extension, never on the extension. Imports take a level from the Swift
   6.0 compiler (SE-0409): `private import Foundation`.
+* Group related Swift values in a named struct, not a tuple, in every return
+  type, parameter, property, and collection element you define. Unpack a
+  tuple that a library returns as soon as you receive it:
+  `for (key, value) in dictionary`.
 * Objective-C follows the
   [Google Objective-C Style Guide](https://google.github.io/styleguide/objcguide.html).
 * Write Objective-C and Objective-C++ with ARC, properties and dot syntax,
@@ -69,6 +73,10 @@ rule if `trigger` is missing or invalid. Quote every glob that starts with
   redeclare it `readwrite` in the class extension, when only the class
   writes it. Write `@private`, `@protected`, `@package`, or `@public` before
   the instance variables of every block, choosing the most restrictive.
+* Group related Objective-C values in a named struct, or in a class where
+  they must be an object, not in an `NSArray` or `NSDictionary` with fixed
+  positions or keys. In Objective-C++, do not use `std::pair` or
+  `std::tuple` for them either.
 * Where an implementation uses a property's instance variable directly,
   write `@synthesize lastChangeTimes;`, never
   `@synthesize lastChangeTimes = _lastChangeTimes;`.

@@ -79,6 +79,10 @@ Quote every glob that starts with `*`. Keep the frontmatter free of comments.
   time, and `constexpr` when it can also run at run time. Make every variable
   whose value is known at compile time `constexpr`. In C, `constexpr` applies
   to objects only and needs C23.
+* Group related C++ values in a named struct, not an `std::pair` or
+  `std::tuple`, in every return type, parameter, data member, and container
+  element you define. Unpack a pair or tuple that a library returns as soon
+  as you receive it: `auto const& [key, value]`.
 * Mark a C++ function `noexcept` when it cannot throw, or when the only
   exception it can throw is `std::bad_alloc`, from which the program does not
   recover. Destructors, move operations, and `swap` are always `noexcept`. A

@@ -21,11 +21,28 @@ Quote every glob that starts with `*`. Keep the frontmatter free of comments.
   [Google Python Style Guide](https://google.github.io/styleguide/pyguide.html),
   including its docstring format (`Args:`, `Returns:`, `Raises:`).
 * Annotate every parameter, return value, module-level and class attribute,
-  and each local variable whose type the checker cannot infer. Leave no errors
-  from the project's type checker.
-* Apply the `final` rule in the Code section of the global instructions with
-  `typing.Final` on variables and attributes and `@typing.final` on classes
-  and methods. Parameters cannot be `Final`.
+  and each local variable that takes `Final` or whose type the checker cannot
+  infer. Leave no errors from the project's type checker.
+* Declare every module-level, class, instance, and local variable that is not
+  reassigned as `Final[<type>]`, even where the checker could infer the type:
+  `timeout: Final[float] = 2.5`. Never write `Final` without a type; where the
+  exact literal type is needed, write `Final[Literal["r"]]`. Mark classes and
+  methods with `@typing.final`, by the `final` rule in the Code section of the
+  global instructions.
+* Give dataclass fields `Final[<type>]` too, even when the class is
+  `frozen=True`. Write a class constant of a dataclass as
+  `ClassVar[Final[int]]`, or as `ClassVar[int]` before Python 3.13, because
+  `Final[int]` alone declares a field there. In any other class, write
+  `Final[int]` without `ClassVar`.
+* Leave `Final` off where a type checker may reject it: parameters, return
+  types, type arguments such as `list[Final[int]]`, assignments in a loop body,
+  local names declared without a value, attributes first assigned outside
+  `__init__`, and the members of a `NamedTuple`, `TypedDict`, `Protocol`, or
+  enum.
+* `Final` prevents reassignment, not mutation. Give a value that is never
+  mutated a read-only type as well: `Final[tuple[str, ...]]`,
+  `Final[frozenset[str]]`, `Final[Sequence[str]]`, or
+  `Final[Mapping[str, int]]`.
 * Group related values in a `@dataclasses.dataclass` or a
   `typing.NamedTuple`, not a plain tuple, in every return type, parameter,
   attribute, and container element you define. Unpack a tuple that a library

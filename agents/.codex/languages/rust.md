@@ -27,3 +27,10 @@ Quote every glob that starts with `*`. Keep the frontmatter free of comments.
   return type, parameter, field, and collection element you define. Unpack a
   tuple that a library returns as soon as you receive it:
   `for (key, value) in &map`.
+* Define constants that are alternatives of one set, such as states, modes,
+  kinds, and error codes, as an `enum`, not as a list of `const` items. For a
+  set of strings, define the enum and one method that returns each variant's
+  string: `const fn as_str(&self) -> &'static str`. Define flags that combine
+  with the `bitflags` crate. Keep related limits, sizes, and timeouts as
+  `const` items of the module or type they belong to. Extend an existing list
+  of constants in its own form, and mention that it could be an enum.

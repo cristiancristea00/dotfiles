@@ -83,6 +83,16 @@ Quote every glob that starts with `*`. Keep the frontmatter free of comments.
   `std::tuple`, in every return type, parameter, data member, and container
   element you define. Unpack a pair or tuple that a library returns as soon
   as you receive it: `auto const& [key, value]`.
+* Define constants that are alternatives of one set, such as states, modes,
+  kinds, and error codes, as an `enum class` in C++ and an `enum` in C, not
+  as a list of `constexpr` or `const` variables or macros. For a set of
+  strings, define the enum and one function that returns each value's string
+  without allocating: `auto ToString(FileState state) -> std::string_view`.
+  For flags that combine, give the values one bit each, `1U << 3U`, and give
+  the `enum class` `constexpr` bitwise operators. Keep related limits,
+  sizes, and timeouts as constants in the namespace or type they belong to.
+  Extend an existing list of constants in its own form, and mention that it
+  could be an enum.
 * Mark a C++ function `noexcept` when it cannot throw, or when the only
   exception it can throw is `std::bad_alloc`, from which the program does not
   recover. Destructors, move operations, and `swap` are always `noexcept`. A

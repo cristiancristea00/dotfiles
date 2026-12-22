@@ -56,12 +56,19 @@ rule if `trigger` is missing or invalid. Quote every glob that starts with
   type, parameter, property, and collection element you define. Unpack a
   tuple that a library returns as soon as you receive it:
   `for (key, value) in dictionary`.
+* Define Swift constants that are alternatives of one set, such as states,
+  modes, and kinds, as an `enum`, not as a list of `let` constants, with a
+  raw type where the values matter: `internal enum HeaderName: String`.
+  Define flags that combine as an `OptionSet`. Keep related limits, sizes,
+  and timeouts as `static let` constants of the type they belong to, or of a
+  caseless enum where no type owns them. Extend an existing list of
+  constants in its own form, and mention that it could be an enum.
 * Objective-C follows the
   [Google Objective-C Style Guide](https://google.github.io/styleguide/objcguide.html).
 * Write Objective-C and Objective-C++ with ARC, properties and dot syntax,
   literals and subscripting (`@[]`, `@{}`, `@()`, `array[0]`), lightweight
   generics (`NSArray<NSString *> *`), nullability annotations,
-  `instancetype`, `NS_ENUM`, `NS_OPTIONS`, and `@import` modules.
+  `instancetype`, and `@import` modules.
 * In Objective-C and Objective-C++, write `nil` for an object or block
   pointer, `Nil` for a `Class`, `[NSNull null]` for a null element in a
   collection, and for any other pointer `NULL` before C23 and `nullptr` from
@@ -77,6 +84,12 @@ rule if `trigger` is missing or invalid. Quote every glob that starts with
   they must be an object, not in an `NSArray` or `NSDictionary` with fixed
   positions or keys. In Objective-C++, do not use `std::pair` or
   `std::tuple` for them either.
+* In Objective-C and Objective-C++, define constants that are alternatives of
+  one set with `NS_ENUM`, error codes with `NS_ERROR_ENUM`, flags that
+  combine with `NS_OPTIONS`, and a set of strings as constants of a typedef
+  marked `NS_TYPED_ENUM`, not as a list of untyped constants or macros. Keep
+  related limits, sizes, and timeouts as constants. Extend an existing list
+  in its own form, and mention that it could be one of these types.
 * Where an implementation uses a property's instance variable directly,
   write `@synthesize lastChangeTimes;`, never
   `@synthesize lastChangeTimes = _lastChangeTimes;`.

@@ -30,6 +30,13 @@ Quote every glob that starts with `*`. Keep the frontmatter free of comments.
   `typing.NamedTuple`, not a plain tuple, in every return type, parameter,
   attribute, and container element you define. Unpack a tuple that a library
   returns as soon as you receive it: `for key, value in mapping.items()`.
+* Define constants that are alternatives of one set, such as states, modes,
+  kinds, and error codes, as an `enum.Enum`, not as a list of `Final` names.
+  Use `enum.IntEnum`, or `enum.StrEnum` from Python 3.11, only where the
+  members must also work as integers or strings, and `enum.Flag` for flags
+  that combine. Keep related limits, sizes, and timeouts as `Final`
+  constants of the module or class they belong to. Extend an existing list
+  of constants in its own form, and mention that it could be an enum.
 * Write an absent value as `None`, and test for it with `is None` and
   `is not None`, never `==` or `!=`.
 * Prefix with `_` every module-level name, attribute, and method that is not

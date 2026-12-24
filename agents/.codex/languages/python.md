@@ -43,6 +43,15 @@ Quote every glob that starts with `*`. Keep the frontmatter free of comments.
   mutated a read-only type as well: `Final[tuple[str, ...]]`,
   `Final[frozenset[str]]`, `Final[Sequence[str]]`, or
   `Final[Mapping[str, int]]`.
+* Pass arguments by keyword wherever the function accepts them, except in
+  obvious calls: `connect(host, port, timeout=2.5, retry=False)`. An argument
+  may stay positional when it is the only one and the function's name explains
+  it, `load(path)`; when the arguments have a well-known order, `Point(3, 4)`;
+  or when it is a variable with the same name as its parameter, such as `host`
+  above. Always name any other optional argument, a literal `True`, `False`,
+  or `None`, and a literal number outside a well-known order.
+* Positional arguments are also allowed in code that a profile shows to be
+  hot, because keyword calls are slower. Give that reason in a comment.
 * Group related values in a `@dataclasses.dataclass` or a
   `typing.NamedTuple`, not a plain tuple, in every return type, parameter,
   attribute, and container element you define. Unpack a tuple that a library
